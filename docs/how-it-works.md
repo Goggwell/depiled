@@ -80,7 +80,7 @@ All from files Steam keeps on disk:
 | What | File | Format |
 | --- | --- | --- |
 | Collections | `userdata/<account>/config/cloudstorage/cloud-storage-namespace-1.json` | JSON list of `[key, entry]` pairs |
-| Names, types, tags, features, review scores, Deck status, platforms | `appcache/appinfo.vdf` | Binary key-values with a string table (format version 29) |
+| Names, types, tags, features, review scores, Deck status, platforms | `appcache/appinfo/appinfo_00.vdf` to `appinfo_ff.vdf`, or a single `appcache/appinfo.vdf` before December 2026 | Binary key-values with a string table in each file |
 | Which apps the account owns, and which come from the Steam Family | `userdata/<account>/config/licensecache` | Encrypted protobuf |
 | What each license contains | `appcache/packageinfo.vdf` | Binary key-values |
 | Playtime and last played | `userdata/<account>/config/localconfig.vdf` | Text key-values |
@@ -111,7 +111,7 @@ A few that came up with real data:
 - **Unknown apps.** Apps in a collection that Steam knows nothing about locally are kept as
   "Unknown app 1234", so saving never drops them.
 - **Kinds.** Demos, playtests, software, tools, soundtracks and videos are told apart by the
-  type field in `appinfo.vdf`, and live in their own sidebar sections. Rules only ever look
+  type field in Steam's app info, and live in their own sidebar sections. Rules only ever look
   at owned games, so a soundtrack never lands in "Planned".
 
 ## Writing to Steam
@@ -339,7 +339,7 @@ changed" signal:
 - **From the server.** ProtonDB sends ETags (see below). I checked the others: the store,
   SteamHunters and the profile pages send no ETag or Last-Modified, and none of them takes
   an "updated since" parameter.
-- **From Steam itself.** Steam's `appinfo.vdf` keeps a change number for every app, which
+- **From Steam itself.** Steam's app info keeps a change number for every app, which
   goes up whenever its store data, a branch or a depot changes. Depiled records the number
   when it asks SteamHunters about a game and asks again only once it moves (at most daily),
   with a monthly catch-all for completion times drifting as more people play. A game update
